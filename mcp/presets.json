@@ -4,11 +4,13 @@
     "core": ["context7", "filesystem", "git"],
     "web": ["context7", "filesystem", "git", "playwright", "fetch"],
     "data": ["context7", "filesystem", "git", "sqlite", "fetch"],
+    "video": ["context7", "filesystem", "git", "sculta", "playwright"],
     "full": [
       "context7",
       "filesystem",
       "git",
       "github",
+      "sculta",
       "playwright",
       "sequential-thinking",
       "fetch",
@@ -67,6 +69,13 @@
       "args": ["mcp-server-fetch"],
       "env": {},
       "requires": ["uvx"]
+    },
+    "sculta": {
+      "description": "Pure-Rust headless 3D polyhedral modeling engine (.glb/.obj/.step + 4-view PNGs via Sculta-Pipe).",
+      "command": "npx",
+      "args": ["-y", "-p", "sculta-3d", "sculta-mcp"],
+      "env": {},
+      "requires": ["npx"]
     },
     "sqlite": {
       "description": "Query and inspect local SQLite databases.",

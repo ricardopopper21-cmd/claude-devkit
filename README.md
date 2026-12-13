@@ -76,6 +76,7 @@ Install skills and MCP configs for your editor or CLI of choice:
 | `playwright` | Headless browser automation & UI verification | `npx` |
 | `sequential-thinking` | Structured multi-step planning scratchpad | `npx` |
 | `fetch` | Clean web/docs fetch to Markdown | `uvx` |
+| `sculta` | Code-driven 3D modeling (`.glb`/`.obj`/`.step` + 4-view PNGs) | `npx` |
 | `sqlite` | Query and inspect local SQLite databases | `uvx` |
 
 Merge presets cleanly without overwriting your existing servers:
@@ -83,12 +84,12 @@ Merge presets cleanly without overwriting your existing servers:
 ```bash
 python3 bootstrap.py --list-mcp
 python3 bootstrap.py --apply-mcp core --mcp-target claude --dry-run
-python3 bootstrap.py --apply-mcp web --mcp-target cursor
+python3 bootstrap.py --apply-mcp video --mcp-target claude
 ```
 
 ---
 
-## 8 High-Signal Agent Skills (`skills/`)
+## 9 High-Signal Agent Skills (`skills/`)
 
 Every skill follows the open `SKILL.md` specification and stays short so it does not waste context tokens:
 
@@ -100,6 +101,7 @@ Every skill follows the open `SKILL.md` specification and stays short so it does
 6. [`repo-map`](skills/repo-map/SKILL.md) — Map any unfamiliar codebase in under 30 seconds.
 7. [`debug-root-cause`](skills/debug-root-cause/SKILL.md) — Evidence-first debugging: reproduce, isolate invariant, minimal fix, regression test.
 8. [`ship-check`](skills/ship-check/SKILL.md) — Pre-commit/PR gate: diff scope, secret scan, tests, and linters.
+9. [`video-code-stack`](skills/video-code-stack/SKILL.md) — Low-token code-first 3D & video pipeline (`Sculta`, Blender skeletal rigging, `HyperFrames`, `Three.js`, `FFmpeg`).
 
 ---
 

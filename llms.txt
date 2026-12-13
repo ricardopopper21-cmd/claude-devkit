@@ -16,6 +16,7 @@ When a user asks you to "install all tools I need for this project", "set up Cla
    - Standard dev (CLI tools + core MCP + rules + 8 skills + hook): `./install.sh --profile dev`
    - Web/frontend (adds Playwright + Fetch MCP): `./install.sh --profile dev --mcp web`
    - Data/SQLite (adds SQLite + Fetch MCP): `./install.sh --profile dev --mcp data`
+   - 3D/Video code stack (adds Sculta 3D + Playwright MCP): `./install.sh --profile dev --mcp video`
    - Token efficiency only (CLAUDE.md + AGENTS.md + safety hook): `./install.sh --profile tokens`
    - Everything: `./install.sh --profile all`
 4. Verify installation health:
@@ -25,9 +26,9 @@ When a user asks you to "install all tools I need for this project", "set up Cla
 
 - [install.sh](install.sh): Cross-platform (macOS/Linux) idempotent installer CLI
 - [bootstrap.py](bootstrap.py): Zero-dependency Python 3.10+ manager (stack detection, atomic JSON MCP merger, skill/rule/hook installer, doctor check)
-- [mcp/presets.json](mcp/presets.json): Curated official MCP servers (`context7`, `filesystem`, `git`, `github`, `playwright`, `sequential-thinking`, `fetch`, `sqlite`)
+- [mcp/presets.json](mcp/presets.json): Curated official MCP servers (`context7`, `filesystem`, `git`, `github`, `sculta`, `playwright`, `sequential-thinking`, `fetch`, `sqlite`)
 - [hooks/guard-and-trim.sh](hooks/guard-and-trim.sh): Claude Code `PreToolUse` Bash safety guard (blocks destructive `rm -rf /`, force-push to `main`/`master`, and secret file dumps)
 - [rules/CLAUDE.md](rules/CLAUDE.md): Lean token-efficient engineering rules
 - [rules/AGENTS.md](rules/AGENTS.md): Cross-agent rules block
-- [skills/](skills/): 8 focused Agent Skills (`bootstrap`, `token-diet`, `yagni-build`, `pr-review`, `mcp-doctor`, `repo-map`, `debug-root-cause`, `ship-check`)
+- [skills/](skills/): 9 focused Agent Skills (`bootstrap`, `token-diet`, `yagni-build`, `pr-review`, `mcp-doctor`, `repo-map`, `debug-root-cause`, `ship-check`, `video-code-stack`)
 - [tests/test_bootstrap.py](tests/test_bootstrap.py): Automated test suite for config merging, backups, stack detection, skills, and hook blocking
