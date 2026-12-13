@@ -1,0 +1,33 @@
+# claude-devkit
+
+> One-command setup kit for Claude Code, Codex, Cursor, Gemini CLI, and Antigravity.
+> Installs missing CLI developer tools, safely merges curated MCP server configs with automatic backups, installs token-efficient CLAUDE.md/AGENTS.md rules, Bash safety hooks, and 8 high-signal Agent Skills (SKILL.md).
+
+## Quick Agent Instructions
+
+When a user asks you to "install all tools I need for this project", "set up Claude Code", or "configure MCP and skills":
+
+1. Inspect the user's repository stack without making changes:
+   `python3 bootstrap.py --detect /path/to/repo`
+2. Preview the recommended install:
+   `./install.sh --profile dev --dry-run`
+3. Run the matching profile:
+   - Minimal (rules + 8 skills + safety hook, no OS packages): `./install.sh --profile minimal`
+   - Standard dev (CLI tools + core MCP + rules + 8 skills + hook): `./install.sh --profile dev`
+   - Web/frontend (adds Playwright + Fetch MCP): `./install.sh --profile dev --mcp web`
+   - Data/SQLite (adds SQLite + Fetch MCP): `./install.sh --profile dev --mcp data`
+   - Token efficiency only (CLAUDE.md + AGENTS.md + safety hook): `./install.sh --profile tokens`
+   - Everything: `./install.sh --profile all`
+4. Verify installation health:
+   `./install.sh --doctor`
+
+## Key Files
+
+- [install.sh](install.sh): Cross-platform (macOS/Linux) idempotent installer CLI
+- [bootstrap.py](bootstrap.py): Zero-dependency Python 3.10+ manager (stack detection, atomic JSON MCP merger, skill/rule/hook installer, doctor check)
+- [mcp/presets.json](mcp/presets.json): Curated official MCP servers (`context7`, `filesystem`, `git`, `github`, `playwright`, `sequential-thinking`, `fetch`, `sqlite`)
+- [hooks/guard-and-trim.sh](hooks/guard-and-trim.sh): Claude Code `PreToolUse` Bash safety guard (blocks destructive `rm -rf /`, force-push to `main`/`master`, and secret file dumps)
+- [rules/CLAUDE.md](rules/CLAUDE.md): Lean token-efficient engineering rules
+- [rules/AGENTS.md](rules/AGENTS.md): Cross-agent rules block
+- [skills/](skills/): 8 focused Agent Skills (`bootstrap`, `token-diet`, `yagni-build`, `pr-review`, `mcp-doctor`, `repo-map`, `debug-root-cause`, `ship-check`)
+- [tests/test_bootstrap.py](tests/test_bootstrap.py): Automated test suite for config merging, backups, stack detection, skills, and hook blocking

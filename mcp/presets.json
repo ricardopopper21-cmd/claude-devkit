@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "profiles": {
+    "core": ["context7", "filesystem", "git"],
+    "web": ["context7", "filesystem", "git", "playwright", "fetch"],
+    "data": ["context7", "filesystem", "git", "sqlite", "fetch"],
+    "full": [
+      "context7",
+      "filesystem",
+      "git",
+      "github",
+      "playwright",
+      "sequential-thinking",
+      "fetch",
+      "sqlite"
+    ]
+  },
+  "servers": {
+    "context7": {
+      "description": "Up-to-date library and framework documentation lookup.",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "env": {},
+      "requires": ["npx"]
+    },
+    "filesystem": {
+      "description": "Scoped local file system access.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+      "env": {},
+      "requires": ["npx"]
+    },
+    "git": {
+      "description": "Local Git repository inspection and diff tools.",
+      "command": "uvx",
+      "args": ["mcp-server-git"],
+      "env": {},
+      "requires": ["uvx"]
+    },
+    "github": {
+      "description": "GitHub issues, PRs, code search, and repository workflows.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "requires": ["npx"],
+      "envHint": "Export GITHUB_PERSONAL_ACCESS_TOKEN or authenticate via gh CLI."
+    },
+    "playwright": {
+      "description": "Headless browser automation and live UI verification.",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "env": {},
+      "requires": ["npx"]
+    },
+    "sequential-thinking": {
+      "description": "Structured multi-step reasoning scratchpad.",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "env": {},
+      "requires": ["npx"]
+    },
+    "fetch": {
+      "description": "Clean HTTP and web documentation fetching to Markdown.",
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "env": {},
+      "requires": ["uvx"]
+    },
+    "sqlite": {
+      "description": "Query and inspect local SQLite databases.",
+      "command": "uvx",
+      "args": ["mcp-server-sqlite", "--db-path", "./local.db"],
+      "env": {},
+      "requires": ["uvx"]
+    }
+  }
+}
