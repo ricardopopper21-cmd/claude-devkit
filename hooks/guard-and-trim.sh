@@ -22,7 +22,9 @@ block() {
   exit 2
 }
 
+# shellcheck disable=SC2016
 re_rm_rf='rm[[:space:]]+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*[[:space:]]+(/|/\*|~|\$HOME)([[:space:]]|$)'
+# shellcheck disable=SC2016
 re_rm_fr='rm[[:space:]]+-[a-zA-Z]*f[a-zA-Z]*r[a-zA-Z]*[[:space:]]+(/|/\*|~|\$HOME)([[:space:]]|$)'
 re_force='git[[:space:]]+push.*(--force|-f)'
 re_branch='(main|master)'
